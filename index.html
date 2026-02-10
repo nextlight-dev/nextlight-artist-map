@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Map</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #09090b;
+      color: #e4e4e7;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      pointer-events: auto;
+    }
+    .header .hint {
+      font-size: 0.75rem;
+      color: #52525b;
+    }
+
+    /* SVG */
+    #graph {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    /* Links */
+    .link {
+      stroke: #3f3f46;
+      stroke-opacity: 0.6;
+    }
+    .link.highlighted {
+      stroke: #a78bfa;
+      stroke-opacity: 1;
+    }
+
+    /* Nodes */
+    .node circle {
+      fill: #a78bfa;
+      stroke: #09090b;
+      stroke-width: 2;
+      cursor: grab;
+      transition: fill 0.15s;
+    }
+    .node circle:hover {
+      fill: #c4b5fd;
+    }
+    .node.active circle {
+      fill: #c4b5fd;
+      stroke: #e4e4e7;
+      stroke-width: 2.5;
+    }
+    .node.dimmed circle {
+      fill: #3f3f46;
+    }
+    .node text {
+      fill: #a1a1aa;
+      font-size: 12px;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .node.dimmed text {
+      fill: #3f3f46;
+    }
+
+    /* Side panel */
+    .panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 100vh;
+      background: #18181b;
+      border-left: 1px solid #27272a;
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 20;
+      overflow-y: auto;
+    }
+    .panel.open {
+      transform: translateX(0);
+    }
+    .panel-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      background: none;
+      color: #a1a1aa;
+      font-size: 1.125rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .panel-close:hover {
+      border-color: #71717a;
+      color: #e4e4e7;
+    }
+    .panel-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #e4e4e7;
+    }
+    .panel-stat {
+      font-size: 0.8rem;
+      color: #71717a;
+      margin-bottom: 20px;
+    }
+    .panel-section-title {
+      font-size: 0.75rem;
+      color: #52525b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .collab-item {
+      padding: 10px 12px;
+      background: #27272a;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .collab-artist {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #a78bfa;
+      margin-bottom: 4px;
+    }
+    .collab-works {
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Artist Map</h1>
+    <span class="hint">ドラッグで移動 / スクロールでズーム / クリックで詳細</span>
+  </div>
+
+  <svg id="graph"></svg>
+
+  <div class="panel" id="panel">
+    <button class="panel-close" id="panelClose">&times;</button>
+    <div class="panel-name" id="panelName"></div>
+    <div class="panel-stat" id="panelStat"></div>
+    <div class="panel-section-title">コラボレーション</div>
+    <div id="panelCollabs"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

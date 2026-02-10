@@ -1,0 +1,21 @@
+{
+  "artists": [
+    { "id": "takumi", "name": "Takumi" },
+    { "id": "rina", "name": "Rina" },
+    { "id": "yuto", "name": "Yuto" },
+    { "id": "saki", "name": "Saki" },
+    { "id": "haruki", "name": "Haruki" },
+    { "id": "mio", "name": "Mio" }
+  ],
+  "collaborations": [
+    { "source": "takumi", "target": "rina", "works": ["Starlight", "Neon"] },
+    { "source": "takumi", "target": "yuto", "works": ["Pulse"] },
+    { "source": "takumi", "target": "haruki", "works": ["Dawn", "Echo", "Rift"] },
+    { "source": "rina", "target": "saki", "works": ["Bloom"] },
+    { "source": "rina", "target": "mio", "works": ["Drift", "Haze"] },
+    { "source": "yuto", "target": "saki", "works": ["Flare"] },
+    { "source": "yuto", "target": "haruki", "works": ["Signal"] },
+    { "source": "saki", "target": "mio", "works": ["Glow", "Prism"] },
+    { "source": "haruki", "target": "mio", "works": ["Veil"] }
+  ]
+}
